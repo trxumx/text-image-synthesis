@@ -262,7 +262,9 @@ def train(cfg: dict[str, Any], benchmark: bool = False) -> None:
                 loader_iter = iter(loader)
                 batch = next(loader_iter)
 
-            t0 = time.perf_counter()
+            # Start timing at the first accumulation step of each optimizer cycle.
+            if grad_accum_counter == 0:
+                t0 = time.perf_counter()
 
             pixel_values = batch["pixel_values"].to(device)
             input_ids = batch["input_ids"].to(device)
