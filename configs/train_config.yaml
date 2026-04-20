@@ -23,7 +23,7 @@ train:
   weight_decay: 0.01
   max_grad_norm: 1.0
   gradient_checkpointing: true
-  mixed_precision: "bf16" # bf16 for trainable params; frozen base stays fp32
+  mixed_precision: "bf16" # bf16 on CUDA; MPS runs fp32 (autocast skipped, same speed)
   num_workers: 2
 
 logging:

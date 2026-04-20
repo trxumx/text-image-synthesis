@@ -48,17 +48,17 @@ def get_device() -> torch.device:
 
 
 def get_autocast_ctx(device: torch.device, mixed_precision: str):
-    """Return a context manager for mixed-precision forward passes."""
-    if mixed_precision == "no":
-        import contextlib
+    """Return a context manager for mixed-precision forward passes.
+
+    MPS in PyTorch 2.5 silently disables bf16 autocast for most SD ops,
+    so we skip it there and run fp32 (the speed target is still met).
+    CUDA gets standard bf16/fp16 autocast.
+    """
+    import contextlib
+    if mixed_precision == "no" or device.type in ("mps", "cpu"):
         return contextlib.nullcontext()
     dtype = torch.bfloat16 if mixed_precision == "bf16" else torch.float16
-    if device.type == "cuda":
-        return torch.autocast("cuda", dtype=dtype)
-    if device.type == "mps":
-        return torch.autocast("mps", dtype=dtype)
-    import contextlib
-    return contextlib.nullcontext()
+    return torch.autocast("cuda", dtype=dtype)
 
 
 # ---------------------------------------------------------------------------
@@ -185,8 +185,8 @@ def train(cfg: dict[str, Any], benchmark: bool = False) -> None:
     if cfg["train"]["gradient_checkpointing"]:
         unet.enable_gradient_checkpointing()
 
-    # Cast LoRA trainable params to bf16 if requested (frozen params stay fp32).
-    if mixed_precision == "bf16":
+    # bf16 param casting only on CUDA — MPS runs fp32 throughout.
+    if mixed_precision == "bf16" and device.type == "cuda":
         for name, param in unet.named_parameters():
             if param.requires_grad:
                 param.data = param.data.to(torch.bfloat16)
