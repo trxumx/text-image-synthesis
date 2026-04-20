@@ -29,8 +29,8 @@ train:
 logging:
   output_dir: "checkpoints"
   log_every: 25
-  save_every: 2000
-  sample_every: 1000
+  save_every: 2500
+  sample_every: 5000
   tensorboard: true
   sample_prompts:
     - 'a sign that says "Rabbit"'

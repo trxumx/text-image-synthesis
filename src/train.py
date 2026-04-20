@@ -337,7 +337,9 @@ def train(cfg: dict[str, Any], benchmark: bool = False) -> None:
             if not benchmark and global_step % lcfg["sample_every"] == 0:
                 _sample_with_pipeline(
                     unet=unet,
-                    pretrained=pretrained,
+                    tokenizer=tokenizer,
+                    text_encoder=text_encoder,
+                    vae=vae,
                     device=device,
                     cfg=cfg,
                     step=global_step,
@@ -375,19 +377,43 @@ def train(cfg: dict[str, Any], benchmark: bool = False) -> None:
 
 def _sample_with_pipeline(
     unet: UNet2DConditionModel,
-    pretrained: str,
+    tokenizer: CLIPTokenizer,
+    text_encoder: CLIPTextModel,
+    vae: AutoencoderKL,
     device: torch.device,
     cfg: dict[str, Any],
     step: int,
 ) -> None:
-    """Temporarily assemble a pipeline from the current UNet and generate samples."""
+    """Generate samples by reusing already-loaded model components.
+
+    Building the pipeline from shared refs (not ``from_pretrained``) avoids
+    duplicating VAE+text_encoder in memory — critical on MPS where those
+    duplicates were the root cause of an overnight slowdown via swap.
+    """
+    import gc
+    from diffusers import PNDMScheduler
+
     unet.eval()
-    pipeline = StableDiffusionPipeline.from_pretrained(
-        pretrained,
+    scheduler = PNDMScheduler.from_config({
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "beta_schedule": "scaled_linear",
+        "num_train_timesteps": 1000,
+        "skip_prk_steps": True,
+        "steps_offset": 1,
+        "trained_betas": None,
+        "set_alpha_to_one": False,
+    })
+    pipeline = StableDiffusionPipeline(
+        vae=vae,
+        text_encoder=text_encoder,
+        tokenizer=tokenizer,
         unet=unet,
-        torch_dtype=torch.float32,
+        scheduler=scheduler,
         safety_checker=None,
-    ).to(device)
+        feature_extractor=None,
+        requires_safety_checker=False,
+    )
     pipeline.set_progress_bar_config(disable=True)
 
     lcfg = cfg["logging"]
@@ -400,7 +426,11 @@ def _sample_with_pipeline(
         num_inference_steps=lcfg["num_inference_steps"],
         guidance_scale=lcfg["guidance_scale"],
     )
-    del pipeline
+    # Drop the pipeline wrapper; the underlying modules stay alive for training.
+    del pipeline, scheduler
+    gc.collect()
+    if device.type == "mps":
+        torch.mps.empty_cache()
     unet.train()
 
 
