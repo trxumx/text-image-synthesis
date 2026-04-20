@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+.claude/
+
+# Project artifacts
+data/synthetic/
+data/synthetic_preview/
+data/fonts/*.ttf
+data/fonts/*.otf
+checkpoints/
+*.safetensors
+*.ckpt
+*.bin
+wandb/
+runs/
+logs/
+
+# NLTK cache (project-local)
+data/nltk_data/
+
+# Notebook
+.ipynb_checkpoints/
