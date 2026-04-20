@@ -33,7 +33,8 @@ wandb/
 runs/
 logs/
 
-# NLTK cache (project-local)
+# Word corpus cache (derived from /usr/share/dict/words)
+data/word_cache.pkl
 data/nltk_data/
 
 # Notebook
