@@ -1,2 +1,42 @@
-# LoRA fine-tuning configuration for SD 1.5.
-# Filled in at the training stage.
+# LoRA fine-tuning config for SD 1.5 (in-image text synthesis).
+# Targeted at a MacBook Pro M4 (16 GB unified memory, MPS backend).
+
+model:
+  pretrained: "runwayml/stable-diffusion-v1-5"
+  # LoRA on cross-attention only (text-conditioning path).
+  lora_rank: 4
+  lora_alpha: 4
+  lora_target_modules: ["to_q", "to_v"]
+
+data:
+  root: "data/synthetic"
+  resolution: 384
+
+train:
+  seed: 42
+  batch_size: 1
+  grad_accum_steps: 4
+  max_steps: 20000        # may be revised after the 50-step benchmark
+  learning_rate: 1.0e-4
+  lr_scheduler: "constant_with_warmup"
+  lr_warmup_steps: 200
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  gradient_checkpointing: true
+  mixed_precision: "bf16" # bf16 for trainable params; frozen base stays fp32
+  num_workers: 2
+
+logging:
+  output_dir: "checkpoints"
+  log_every: 25
+  save_every: 2000
+  sample_every: 1000
+  tensorboard: true
+  sample_prompts:
+    - 'a sign that says "Rabbit"'
+    - 'a poster with the word "Hello"'
+    - 'text that reads "Coffee"'
+    - 'a label that says "Open"'
+  sample_seed: 7
+  num_inference_steps: 30
+  guidance_scale: 7.5

@@ -1,8 +1,15 @@
-# Dataset generation stage (M4 / CPU-friendly).
-# Heavy deps (torch, diffusers, peft, transformers, accelerate) are added
-# in a separate requirements file before the training stage.
 Pillow==11.0.0
 numpy==2.1.3
 tqdm==4.67.1
 PyYAML==6.0.2
 requests==2.32.3
+
+# Training stage (CPU/MPS-compatible).
+torch==2.5.1
+torchvision==0.20.1
+diffusers==0.31.0
+transformers==4.46.2
+peft==0.13.2
+accelerate==1.1.1
+safetensors==0.4.5
+tensorboard==2.18.0
