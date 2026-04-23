@@ -1,42 +1,43 @@
-# LoRA fine-tuning config for SD 1.5 (in-image text synthesis).
+# LoRA fine-tuning config for SD 1.5 — v3 "canonical text specialist".
+# Goal: maximise text-rendering accuracy on a fixed set of target words.
 # Targeted at a MacBook Pro M4 (16 GB unified memory, MPS backend).
 
 model:
   pretrained: "runwayml/stable-diffusion-v1-5"
-  # LoRA on cross-attention only (text-conditioning path).
-  lora_rank: 4
-  lora_alpha: 4
-  lora_target_modules: ["to_q", "to_v"]
+  # v3: rank 8 — middle ground (4 too small, 16 caused overwriting of pretrain in v2).
+  lora_rank: 8
+  lora_alpha: 8
+  lora_target_modules: ["to_q", "to_k", "to_v", "to_out.0"]
 
 data:
   root: "data/synthetic"
-  resolution: 384
+  resolution: 512         # native SD 1.5 resolution
 
 train:
   seed: 42
   batch_size: 1
   grad_accum_steps: 4
-  max_steps: 20000        # may be revised after the 50-step benchmark
+  max_steps: 6000         # v3: each target word seen ~125× × 4 (grad_accum) = 500 effective passes
   learning_rate: 1.0e-4
   lr_scheduler: "constant_with_warmup"
   lr_warmup_steps: 200
   weight_decay: 0.01
   max_grad_norm: 1.0
   gradient_checkpointing: true
-  mixed_precision: "bf16" # bf16 on CUDA; MPS runs fp32 (autocast skipped, same speed)
-  num_workers: 2
+  mixed_precision: "bf16"
+  num_workers: 0
 
 logging:
-  output_dir: "checkpoints"
+  output_dir: "checkpoints_v3"
   log_every: 25
-  save_every: 2500
-  sample_every: 5000
+  save_every: 1500
+  sample_every: 0
   tensorboard: true
   sample_prompts:
-    - 'a sign that says "Rabbit"'
-    - 'a poster with the word "Hello"'
-    - 'text that reads "Coffee"'
-    - 'a label that says "Open"'
+    - 'a photo of the text "rabbit" in bold black on white'
+    - 'a photo of the text "hello" in bold black on white'
+    - 'a photo of the text "coffee" in bold black on white'
+    - 'a photo of the text "open" in bold black on white'
   sample_seed: 7
   num_inference_steps: 30
   guidance_scale: 7.5

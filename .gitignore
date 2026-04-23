@@ -11,6 +11,10 @@ __pycache__/
 venv/
 env/
 
+# Node (presentation build tooling)
+node_modules/
+package-lock.json
+
 # OS
 .DS_Store
 Thumbs.db
@@ -20,22 +24,50 @@ Thumbs.db
 .vscode/
 .claude/
 
-# Project artifacts
+# ---------------------------------------------------------------------------
+# Project artifacts — datasets, checkpoints, fonts, outputs
+# ---------------------------------------------------------------------------
+
+# Generated datasets (reproducible from data/generators/*.py)
 data/synthetic/
+data/synthetic_v1/
+data/synthetic_v2/
 data/synthetic_preview/
+data/datasets/
+
+# Fonts (downloaded by data/generators/fetch_fonts.py)
 data/fonts/*.ttf
 data/fonts/*.otf
+
+# Word corpus cache (derived from /usr/share/dict/words)
+data/word_cache.pkl
+data/nltk_data/
+
+# Training checkpoints (LoRA weights, can be regenerated)
 checkpoints/
+checkpoints_v2/
+checkpoints_v3/
 *.safetensors
 *.ckpt
 *.bin
 wandb/
 runs/
 logs/
+*.log
 
-# Word corpus cache (derived from /usr/share/dict/words)
-data/word_cache.pkl
-data/nltk_data/
+# Outputs — keep only the curated final/ subdir; archive old experiments locally
+outputs/archive/
+outputs/3way_run.log
+outputs/early_ckpts.log
+outputs/inference.log
+outputs/inf_v2.log
+outputs/multiseed.log
+outputs/multiseed_v3.log
 
 # Notebook
 .ipynb_checkpoints/
+
+# Office lockfiles
+~$*.pptx
+~$*.docx
+~$*.xlsx

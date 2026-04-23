@@ -50,7 +50,7 @@ CAPTION_TEMPLATES: tuple[str, ...] = (
     'handwritten-style text saying "{word}"',
 )
 
-BG_KINDS: tuple[str, ...] = ("solid", "gradient", "noise")
+BG_KINDS: tuple[str, ...] = ("solid", "gradient")  # noise removed in v2: caused RGB-noise artifacts in LoRA outputs
 
 
 # ---------------------------------------------------------------------------
@@ -340,7 +340,7 @@ def _generate_sample(
 
     # Optional translucent plate behind text — both improves OCR-friendly
     # contrast and adds a frequently-seen visual style ("sign on a sign").
-    has_plate = rng.random() < 0.35
+    has_plate = rng.random() < 0.20  # v2: reduced from 0.35 to discourage LoRA always rendering text on plates
     if has_plate:
         plate_pad = max(8, int(0.06 * max(canvas_w, canvas_h)))
         # Plate color: white-ish if bg is darker, dark-ish if bg is lighter.

@@ -333,8 +333,8 @@ def train(cfg: dict[str, Any], benchmark: bool = False) -> None:
                 unet.save_pretrained(str(ckpt_path))
                 print(f"\n[ckpt] saved {ckpt_path}")
 
-            # Periodic samples.
-            if not benchmark and global_step % lcfg["sample_every"] == 0:
+            # Periodic samples (set sample_every=0 in config to disable).
+            if not benchmark and lcfg["sample_every"] > 0 and global_step % lcfg["sample_every"] == 0:
                 _sample_with_pipeline(
                     unet=unet,
                     tokenizer=tokenizer,
