@@ -66,7 +66,8 @@ FONTS: tuple[FontSpec, ...] = (
     ),
 )
 
-FONTS_DIR = Path(__file__).resolve().parent / "fonts"
+# File is at data/generators/fetch_fonts.py; fonts/ is one level up.
+FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"
 
 
 def _download(spec: FontSpec, dest: Path) -> None:

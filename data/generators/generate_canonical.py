@@ -17,7 +17,7 @@ from the master seed).
 
 Usage
 -----
-    python data/generate_canonical.py --n 5000 --output data/synthetic --seed 42
+    python data/generators/generate_canonical.py --n 5000 --output data/datasets/v3 --seed 42
 """
 from __future__ import annotations
 
@@ -36,7 +36,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_synthetic import _load_word_corpus  # noqa: E402
 
-FONT_PATH = Path(__file__).resolve().parent / "fonts" / "RobotoSlab.ttf"
+# File is at data/generators/generate_canonical.py; fonts/ is one level up.
+FONT_PATH = Path(__file__).resolve().parent.parent / "fonts" / "RobotoSlab.ttf"
 IMAGE_SIZE = 512  # render & store at native SD 1.5 resolution
 TEXT_HEIGHT_RATIO = 0.25  # target letter height as fraction of image
 CAPTION_TEMPLATE = 'a photo of the text "{word}" in bold black on white'

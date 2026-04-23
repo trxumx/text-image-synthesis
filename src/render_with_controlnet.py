@@ -28,12 +28,12 @@ Usage
 -----
     python src/render_with_controlnet.py \\
         --prompt 'a photo of a wooden sign that says "rabbit"' \\
-        --seed 7 --out outputs/controlnet/rabbit.png
+        --seed 7 --out outputs/final/controlnet/rabbit.png
 
     # explicit word (skips regex extraction):
     python src/render_with_controlnet.py \\
         --prompt 'a neon sign in a rainy alley' \\
-        --word 'OPEN' --seed 11 --out outputs/controlnet/open.png
+        --word 'OPEN' --seed 11 --out outputs/final/controlnet/open.png
 """
 from __future__ import annotations
 

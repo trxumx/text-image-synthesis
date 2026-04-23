@@ -10,7 +10,7 @@ Plus a master 4-row grid stacking all prompts.
 
 Usage
 -----
-    python scripts/multiseed_test.py --checkpoint checkpoints_v2/final
+    python scripts/multiseed_test.py --checkpoint checkpoints/v2/final
 """
 from __future__ import annotations
 

@@ -11,8 +11,8 @@ seed reproduces identical samples.
 
 CLI
 ---
-    python data/generate_synthetic.py --n 15000 --output data/synthetic --seed 42
-    python data/generate_synthetic.py --n 30 --output data/synthetic_preview \\
+    python data/generators/generate_synthetic.py --n 15000 --output data/datasets/v1 --seed 42
+    python data/generators/generate_synthetic.py --n 30 --output data/datasets/preview \\
         --seed 7 --workers 1
 """
 from __future__ import annotations
@@ -35,7 +35,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from tqdm import tqdm
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# File is at data/generators/generate_synthetic.py; project root is two
+# levels up. Fonts live in data/fonts/ (sibling of this generators/ dir).
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 FONTS_DIR = PROJECT_ROOT / "data" / "fonts"
 WORD_CACHE = PROJECT_ROOT / "data" / "word_cache.pkl"
 

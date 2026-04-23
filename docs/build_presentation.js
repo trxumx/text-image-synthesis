@@ -645,9 +645,9 @@ const next = () => ++page;
     { t: "SD + ControlNet", sub: "финальная картинка" },
   ];
   const paths = [
-    "../outputs/controlnet/rabbit_test_text.png",
-    "../outputs/controlnet/rabbit_test_canny.png",
-    "../outputs/controlnet/rabbit_test.png",
+    "../outputs/final/controlnet/rabbit_test_text.png",
+    "../outputs/final/controlnet/rabbit_test_canny.png",
+    "../outputs/final/controlnet/rabbit_test.png",
   ];
   xs.forEach((x, i) => {
     // image frame
@@ -817,20 +817,19 @@ resultsSlide(["coffee", "open"],   "09 · Результаты (2/2)", "Срав
   });
   s.addText([
     { text: "configs/train_config.yaml\n", options: { fontFace: F.mono, fontSize: 11, color: C.text, breakLine: true } },
-    { text: "data/generate_synthetic.py    ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
-    { text: "# v1, v2\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
-    { text: "data/generate_canonical.py    ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
+    { text: "data/generators/generate_synthetic.py  ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
+    { text: "# v1,v2\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
+    { text: "data/generators/generate_canonical.py  ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
     { text: "# v3\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
+    { text: "data/datasets/{v1,v2,v3}/\n", options: { fontFace: F.mono, fontSize: 11, color: C.textMute, breakLine: true } },
     { text: "src/train.py\n", options: { fontFace: F.mono, fontSize: 11, color: C.text, breakLine: true } },
-    { text: "src/inference.py\n", options: { fontFace: F.mono, fontSize: 11, color: C.text, breakLine: true } },
     { text: "src/render_with_controlnet.py ", options: { fontFace: F.mono, fontSize: 11, color: C.accent } },
     { text: "# финал\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
-    { text: "scripts/multiseed_test.py\n", options: { fontFace: F.mono, fontSize: 11, color: C.text, breakLine: true } },
     { text: "scripts/multiseed_3way.py     ", options: { fontFace: F.mono, fontSize: 11, color: C.accent } },
     { text: "# финал\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
-    { text: "checkpoints_v3/final/         ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
-    { text: "# LoRA v3\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
-    { text: "outputs/3way_grid.png         ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
+    { text: "checkpoints/{v1,v2,v3}/final/ ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
+    { text: "# LoRA\n", options: { fontFace: F.mono, fontSize: 10, color: C.textDim, breakLine: true } },
+    { text: "outputs/final/3way_grid.png   ", options: { fontFace: F.mono, fontSize: 11, color: C.textMute } },
     { text: "# результат", options: { fontFace: F.mono, fontSize: 10, color: C.textDim } },
   ], {
     x: 7.55, y: 2.45, w: 4.9, h: 4.3, margin: 0, paraSpaceAfter: 2,

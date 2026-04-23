@@ -10,7 +10,7 @@ model:
   lora_target_modules: ["to_q", "to_k", "to_v", "to_out.0"]
 
 data:
-  root: "data/synthetic"
+  root: "data/datasets/v3"
   resolution: 512         # native SD 1.5 resolution
 
 train:
@@ -28,7 +28,7 @@ train:
   num_workers: 0
 
 logging:
-  output_dir: "checkpoints_v3"
+  output_dir: "checkpoints/v3"
   log_every: 25
   save_every: 1500
   sample_every: 0

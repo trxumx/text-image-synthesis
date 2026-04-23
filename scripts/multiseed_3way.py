@@ -14,7 +14,7 @@ Layout (one row per (word, model), seeds across columns):
 
 Usage
 -----
-    python scripts/multiseed_3way.py --lora checkpoints_v3/final
+    python scripts/multiseed_3way.py --lora checkpoints/v3/final
 """
 from __future__ import annotations
 
@@ -181,10 +181,10 @@ def hstack(images: list[Image.Image]) -> Image.Image:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pretrained", default="runwayml/stable-diffusion-v1-5")
-    ap.add_argument("--lora", type=Path, required=True, help="Path to LoRA checkpoint dir (e.g. checkpoints_v3/final)")
+    ap.add_argument("--lora", type=Path, required=True, help="Path to LoRA checkpoint dir (e.g. checkpoints/v3/final)")
     ap.add_argument("--controlnet", default="lllyasviel/sd-controlnet-canny")
-    ap.add_argument("--out", type=Path, default=Path("outputs/3way_grid.png"))
-    ap.add_argument("--per-image-dir", type=Path, default=Path("outputs/3way_individual"))
+    ap.add_argument("--out", type=Path, default=Path("outputs/final/3way_grid.png"))
+    ap.add_argument("--per-image-dir", type=Path, default=Path("outputs/final/3way_individual"))
     ap.add_argument("--steps", type=int, default=25)
     ap.add_argument("--guidance", type=float, default=7.5)
     ap.add_argument("--cnet-scale", type=float, default=1.0)
